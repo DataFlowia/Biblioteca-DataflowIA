@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblioteca DataFlowia</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6a737d;--bd:#e1e4e8;--ac:#0b6bcb;--ok:#1a7f37;--ol:#9a6700;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#161b22;--tx:#e6edf3;--mu:#8b949e;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950;--ol:#d29922}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}h1{margin:0;font-size:22px}.sub{color:var(--mu);font-size:13px}
+.bar{max-width:1200px;margin:auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.bar input,.bar select{padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
+.bar input{flex:1 1 220px}
+.grid{max-width:1200px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.c h3{margin:0;font-size:15px;word-break:break-word}.d{color:var(--mu);font-size:13px}
+.t{display:flex;gap:6px;flex-wrap:wrap;font-size:11px}.t span{border:1px solid var(--bd);border-radius:20px;padding:1px 8px;color:var(--mu)}
+.t .new{color:var(--ok);border-color:var(--ok)}.t .old{color:var(--ol);border-color:var(--ol)}
+.l{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px;font-size:13px}.l a{color:var(--ac);text-decoration:none}.l a:hover{text-decoration:underline}
+.n{max-width:1200px;margin:0 auto;padding:0 16px 24px;color:var(--mu);font-size:12px}
+</style></head><body>
+<header><h1>Biblioteca DataFlowia</h1><div class="sub" id="cnt"></div></header>
+<div class="bar">
+<input id="q" type="search" placeholder="Buscar proyecto…">
+<select id="g"></select><select id="k"></select>
+<select id="o"><option value="d">Más recientes</option><option value="a">A–Z</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<p class="n">Las URLs de GitHub Pages son las probables (<code>dataflowia.github.io/nombre/</code>); GitHub marca Pages activo en todos los repos, pero conviene abrir cada una para confirmar. Grupo y tipo están inferidos por el nombre.</p>
+<script>
+// nombre|último push|lenguaje(H/T/-)|URL propia (opcional)|nota (opcional)
+const RAW=`Abogados-Slogan-Mktng|2026-03-15|H
+AFO-fundaci-n-Napole-nica|2026-10-30|H
+AFO-Taller01-Encuesta|2026-07-29|H
+AgendaMedicamentos|2025-12-23|H||Agenda de horarios, signos vitales y medicamentos
+AIEP-Presentaci-n-IA-en-Educaci-n|2026-10-20|H
+AlgoritmoWebsites|2025-11-05|H
+Alquimia-Alo-R-Flujo-Caja-C-Gantt-P1-Fronton-P2-Condensaci-n|2026-11-24|H
+Alquimia-Alo-Rental-Presentaci-n|2026-11-25|H
+Alquimia-Ppto-Alo-Rental-Front-n-y-Condensaci-n|2026-11-24|H
+Alquimia-Ppto-Condensaci-n-Cambio-PV-4-y-Ba-o|2026-11-24|H
+Asincronicos|2026-03-09|H||Asincrónicos Cursos Mutual
+blockchain|2025-11-12|H||Conceptos básicos
+Buceo-Seguro|2025-10-28|T|https://buceo-seguro.vercel.app|Buceo seguro profesional (Vercel)
+C-digo-QR|2026-09-11|H
+Campa-a-Regalo-Video-IA|2026-11-01|H
+Carta-Gantt-Huinganes|2026-03-24|H
+CCTV-|2026-05-28|H||CCTV prototipo
+CECOSAM-FLUJO-DE-TRABAJO|2026-08-14|H
+CECOSAM-MAPA-MENTAL|2026-08-14|H
+CECOSAM-Reu-01-06-08-26|2026-08-07|H
+Centro-Ex-Alum-San-Mateo|2026-06-19|H
+Ciberseguridad-Datos-Personales|2026-06-30|H
+club-matchpoint.|2025-11-08|-||Club de tenis
+Codigos-Shorcut-Grimorio-ChatGPT|2026-10-23|H
+Codigos-Shorcut-Grimorio-Claude|2026-10-23|H
+Colegio-Alem-n-Invitaci-n-Relator-a|2026-12-01|H
+Comunicaci-nDigital|2026-08-17|H
+Concilios-Ecum-nicos|2026-07-27|H
+Congreso-afiche01-IA|2026-09-10|H|https://dataflowia.github.io/Congreso-afiche01-IA/
+Congreso-IA-Osorno-2026|2026-09-10|H
+Congreso-IA-Osorno-2027-Presentaci-n|2026-10-20|H
+Congreso-Tematicas-v-01|2026-09-11|H|https://dataflowia.github.io/Congreso-Tematicas-v-01/
+CongresoIAPresupuestoEstimado|2026-09-11|H
+Consulta-|2025-11-11|H||Consulta web apps
+Contrato-Taller-Tipo|2026-10-16|H
+Cooprinsem-Activaci-n-datos-|2026-10-11|H||Activación de datos dormidos
+Cooprinsem-BactoScan|2026-10-11|H
+Cooprinsem-Circulo-Virtuoso-Comercial|2026-10-14|H
+Cooprinsem-Explicando-5-modelos-de-Negocios|2026-10-13|H
+Cooprinsem-Modelos|2026-10-23|H
+Cooprinsem-MVP-Servicios-IA|2026-10-11|H
+Cooprinsem-prep.-reuni-n-01|2026-10-12|H
+CSM-An-lisis-Chat|2026-11-08|H
+CSM-Branding-Estudio-de-Marca-exalumnos|2026-11-27|H
+CSM-Campa-a-Censo-2026-Ex-Alumnos|2026-11-29|H
+CSM-Censo-2026|2026-11-17|H
+CSM-estad-stica-Participaci-n|2026-09-18|H
+CSM-Estrategia-Reuni-n-IA|2026-11-03|H
+CSM-Guion-Evento-26-09-26|2026-09-26|H
+CSM-Invitaci-n-Grupo-Base|2026-08-06|H
+CSM-Invitaci-n-Reu06-08-26|2026-08-06|H
+CSM-Tem-ticas-Motivacionales|2026-10-27|H
+Cuadrangular-homenaje-Mario-Negr-n|2026-08-28|H
+Curso-IA-Abogados|2026-03-13|H
+DataFlow-IA-Agencia|2026-05-18|H
+DataflowIA-Estrategia-Comercial|2026-10-29|H
+dataflowia-presentaci-n|2026-10-28|H
+Dataflowia-RCH-CV-Video|2026-11-22|H|https://dataflowia.github.io/Dataflowia-RCH-CV-Video/
+DietaAlimento|2026-09-12|H||Dieta para bajar de peso
+El-Pastillero-Inteligente|2025-11-22|T||Dosificación e historial clínico
+El-Pastillero-Inteligente-Modelo-de-Negocio|2026-11-26|H|https://dataflowia.github.io/El-Pastillero-Inteligente-Modelo-de-Negocio/|Dosificación, historial médico, signos vitales, agenda
+EleccionesTutorial|2025-11-22|H||Modelos estocásticos y teoría de juegos
+EmisionD|2025-11-21|H
+Encuesta-WebSite|2025-11-11|H
+Especif_Tec_Huinganes-E_Ulloa|2026-03-24|H
+Estilo-CSS|2025-11-04|H||Conceptos CSS para web y apps
+Estructura-WebSite|2026-07-16|H
+Ex-Alumnos-San-Mateo|2026-06-11|H
+F-rmacos-Vista-360-|2026-07-01|H
+Filosof-a-en-IA|2026-07-10|H
+FinanciarCorfo|2025-11-30|H
+Fortuit-Factibilidad-Inversi-n|2026-11-01|H
+fortuit-Mercado-Osorno|2026-10-18|H
+Gems-Agentes-Rags|2026-10-08|H
+Glosario-Gem-Gpt-Agente-Rag-Agi-Skills|2026-10-10|H
+Glosario-IA|2026-03-11|H||Glosario maestro: IA y desarrollo moderno
+Glosario-Webs-Apps|2025-11-04|H||Conceptos para construir web y apps
+Google-AI-Studio|2026-10-08|H
+Google-Labs-herramientas|2026-10-08|H
+Google-Vids|2026-10-08|H
+Guia-Investigaci-n-Notebooklm|2026-09-12|H
+herramientasIAcomunicaci-n|2025-11-21|H
+hosting-gratis|2026-09-03|H
+Hosting-versus|2026-08-05|H
+IA-Aplicada-Deporte|2026-05-20|H||Prototipo
+IA-Medicina|2026-08-18|H
+IA-Vida-Cotidiana|2026-04-28|H
+Impresoras-3D|2026-02-02|H||Factibilidad en mercado CL
+Ind-Salud-Chile-Jun2026|2026-06-21|H
+Inflaci-n-Conceptos|2025-11-06|H
+Informe-Riesgo-Inundaciones-Rio-Rahue|2026-04-29|H
+Insumos-F-rmacos|2026-07-01|H
+Inversi-nSectorSalud|2026-07-21|H
+Invitaci-n-Ex-Alum-San-Mateo|2026-09-21|H
+IPI-inyecci-n-Indirecta-de-Prompts|2026-05-03|H
+KPIs|2026-01-31|H||KPIs de marketing
+KPIs-MKTng|2026-01-21|T||KPIs y métricas
+La-IA-Legal-Alucina-Inventa-|2026-10-09|H
+La-Republica-Plat-n-An-lisis|2026-07-19|H
+logistica_Huinganes_E_Ulloa|2026-03-24|H
+Maxi-BColodep|2026-09-08|H*||Colodep oct 2026
+Maxi-Fecha-11-07-26|2026-07-13|H
+Maxi-Invitaci-n-II-MNegronM|2026-09-08|H*||Invitación II MNM oct 2026
+MaxiB-3a-Fecha|2026-07-30|H
+MedicinaHorarios|2025-12-01|C||Horarios de medicina
+Mod-01-Contratos|2026-05-06|H||Cursos cortos para abogados
+Modelacion-Elecciones|2025-11-22|H
+Monitor-de-Riesgo|2026-01-02|H||Riesgo de signos vitales
+Normativa-Evacuaci-n-y-Se-al-tica-Ed.|2026-02-04|H||Señalización y evacuación en edificios chilenos
+Notebook|2026-08-10|H
+Pastillero-Inteligente-V.02-|2025-12-18|H||El Pastillero Inteligente v.02
+Patrick-Puigmal-Pagina-Web|2026-11-03|H
+Plan-Nutricional|2026-07-15|H
+Plataformas-IA|2026-10-07|H*||Plataformas IA a abril 2026
+PlataformasIA-Anal-v-s-Abacus|2026-10-16|H
+Ponencia-de-Tuning-a-AGI|2026-02-25|H
+Ppto-Remod-Huinganes-E-Ulloa|2026-03-24|H
+PptoRemodHuinganes-E-Ulloa|2026-03-24|H||Presupuesto remodelación Huinganes
+PPuigmalVol-01Analisis-Diccionario|2026-09-13|H
+Pre-An-lisis-de-Riesgo|2026-04-30|H
+Prompt-Conceptos|2026-07-14|H
+Prompt-Master|2026-07-14|H||Prompt maestro
+Prop-EUlloa-Fase1|2026-03-10|H||Propuesta de ingeniería, arquitectura y especialidades
+Proy-Educacional-Diagnostico-Docentes|2026-11-16|H*
+Proy-Educacional-Diagnostico-Estudiantes|2026-11-17|H*
+Proy-Educacional-Docente-IA-Estudiante|2026-06-10|H*
+Proy-Educacional-Gu-a-Tem-tica-IA-para-Reuniones|2026-11-03|H
+Proy-educacional-IA-Aplicada-Estudiantes|2026-05-04|H*
+Proy-Educacional-IA-para-Docentes-Estudiantes|2026-05-29|H*
+Proy-Educacional-Inserci-n-IA-Colegios-|2026-06-11|H*
+Proy-Educacional-Inserci-n-IA-Docentes-Estudiantes|2026-05-30|H*
+Proy-educacional-prep-colegios-para-IA|2026-10-17|H
+Proy-Educacional-Relatoria-a-Roles|2026-10-30|H*
+Proy-educacional-roles-relatores|2026-10-30|H
+Proy-educacional-Tranf-Educacional-en-era-IA|2026-10-26|H
+Proy-educacionalIntegracion-estrategica|2026-10-17|H
+Proy-Educativos-Relator-a-Docentes-Alumnado|2026-11-15|H
+Proyecto_Elect_Huinganes_E_Ulloa|2026-03-24|H
+Que-es-IA-Flashcard|2026-08-21|H*
+Regulaci-n-IA-Chile|2026-04-19|H
+Relator-a-IA-2026-5Mod|2026-03-05|H||Relatoría 5 módulos
+Relator-a-y-Taller-IA|2026-01-20|H
+Relatoria-de-Turing-a-AGI|2026-03-13|H
+Relatoria-IA|2026-06-09|H*
+Respuestas-Encuesta|2025-11-17|H
+Rodrigo-CH-CV-2026|2026-11-22|H
+Saesa-Presentaci-n-Servicios-IA|2026-10-20|H
+SafeDiver|2026-01-25|H||Buceo seguro
+SafeDriver|2026-01-26|H||Conducción segura
+Sence|2025-12-29|H||Franquicia tributaria
+SoldadorSeguro|2025-11-12|H||Soldador EPP
+Streaming-Radio-dataFlow-IA|2026-05-19|H
+SyncData|2026-11-30|H*||Respaldo de disco PC a disco externo
+Taller-01-IA-Aplicada-A-F|2026-10-16|H*
+Taller-Analisis-Contratos-02|2026-05-12|H*||Contratos-02 abogados, flyer invitación
+Taller-IA-AFO-Ago-2026|2026-07-31|H
+Tarifario-Videos-Animados|2026-11-12|H
+TCA|2026-04-23|H||TCA alimentación
+TheWallStreetTrabajosdelFuturoIA|2026-09-11|H
+Web-Inducci-n-Migrantes|2025-10-23|H||Web niños migrantes
+Website-Condominio|2026-02-03|H||Plataforma B2B administración de propiedades
+Website-Condominios|2026-02-03|H||Plataforma B2B administración de propiedades
+WebSite-Est-ticas-Din-micas|2025-11-05|H
+XML-Markdown|2026-07-15|H`;
+const GR=[[/^Cooprinsem/,'Cooprinsem'],[/^CSM|Ex-Alum|Centro-Ex/,'CSM · Ex Alumnos San Mateo'],[/^CECOSAM/,'CECOSAM'],[/^Alquimia/,'Alquimia Alo'],[/^Congreso/,'Congreso IA Osorno'],[/Huinganes|Ulloa/,'Huinganes · E. Ulloa'],[/^Maxi/,'Maxi'],[/Safe|Seguro|Riesgo|Evacuaci|Ciberseg|IPI-/,'Seguridad y riesgo'],[/^Web|Website|WebSite|Puigmal|Rodrigo|Patrick/,'Webs y perfiles'],[/ortuit|Corfo|Inversi|Mercado/,'Fortuit · Finanzas'],[/^AFO|^AIEP|Colegio|Asincr|Curso|Contrato-Taller|^Proy|^Taller|Relator|^Mod-|Sence/,'Educación y cursos'],[/Pastillero|Medicamentos|Dieta|Nutri|^TCA|F-rmacos|Insumos|Salud|Medicina/,'Salud'],[/^Google|Plataformas|Prompt|Ponencia|Notebook|XML|Que-es|Regulaci|Modelacion|Tarifario|Respuestas|SyncData|Streaming|TheWall|Glosario|Gems|Guia|herramientas|Filosof|^IA-|IPI|La-IA|osting|Estilo|Estructura|Algoritmo|Consulta|Encuesta|blockchain|Inflaci|Codigos|Impresoras|KPIs|Elecciones|Republica|Concilios/,'Aprendizaje y herramientas']];
+const KD=[[/Presentaci|Video|fiche|Guion|Ponencia/,'Presentación'],[/Invitaci|Campa|Colegio|Maxi/,'Invitación / campaña'],[/KPI|Monitor|Riesgo|Diagnostico|Tarifario|Plan-|Sence|estad|Censo|Presupuesto|Ppto|Flujo|Factib|Inversi|Informe|Ind-|Mercado|Inflaci/,'Análisis / dashboard'],[/Prompt|Plataformas|Que-es|Relator|Taller|^Proy|Regulaci|Normativa|Modelacion|^Mod-|Glosario|Guia|Conceptos|Tutorial|CSS|Filosof|Gems|Google|herramientas|Curso|Asincr|^IA-|IPI|La-IA|Republica|Concilios|osting|Codigos/,'Educativo / guía']];
+const pick=(L,n,d)=>{for(const[r,v]of L)if(r.test(n))return v;return d};
+const P=RAW.split('\n').map(l=>{const[n,d,lg,h,note]=l.split('|');
+ const app=lg==='T'||n==='club-matchpoint.';
+ return{n,d,h:h||(lg.includes('*')?'https://dataflowia.github.io/'+n+'/':''),note:note||'',g:pick(GR,n,'Otros'),k:app?'App':pick(KD,n,'Web / landing'),
+ t:n.replace(/[-_]+/g,' ').trim(),repo:'https://github.com/DataFlowia/'+n,pg:'https://dataflowia.github.io/'+n+'/'}});
+P.push(
+{t:'Censo 2026 ex alumnos San Mateo (Lovable)',d:'2026-11-29',st:'Publicada',g:'CSM · Ex Alumnos San Mateo',k:'App',note:'Formulario público + panel admin (TanStack Start), datos en Supabase. Última edición 29-11-2026.',links:[['Editor Lovable','https://lovable.dev/projects/9836dafe-056f-4c89-98d4-ddd336dcdd23'],['Preview','https://id-preview--9836dafe-056f-4c89-98d4-ddd336dcdd23.lovable.app']]},
+{t:'Supabase · Gran Censo 2026 Osorno',d:'2026-09-23',st:'Activo',g:'CSM · Ex Alumnos San Mateo',k:'Base de datos',note:'Región sa-east-1 · Postgres 17 · creado 23-09-2026',links:[['Panel Supabase','https://supabase.com/dashboard/project/xrjvkybuqjbrclxhdqng']]},
+{t:'Supabase · El Pastillero Inteligente',d:'2026-01-10',st:'Activo',g:'Salud',k:'Base de datos',note:'Región us-west-2 · Postgres 17 · creado 10-01-2026',links:[['Panel Supabase','https://supabase.com/dashboard/project/skzolidnchtndwjirncn'],['Repo relacionado','https://github.com/DataFlowia/El-Pastillero-Inteligente']]}
+);
+const $=id=>document.getElementById(id),opt=(el,a,all)=>{el.innerHTML='<option value="">'+all+'</option>'+[...new Set(a)].sort().map(x=>`<option>${x}</option>`).join('')};
+opt($('g'),P.map(p=>p.g),'Todos los grupos');opt($('k'),P.map(p=>p.k),'Todos los tipos');
+const lim=Date.now()-90*864e5;
+function draw(){const q=$('q').value.toLowerCase(),g=$('g').value,k=$('k').value;
+ let a=P.filter(p=>(!g||p.g===g)&&(!k||p.k===k)&&(p.t+' '+p.note+' '+p.g).toLowerCase().includes(q));
+ a.sort($('o').value==='a'?(x,y)=>x.t.localeCompare(y.t):(x,y)=>y.d.localeCompare(x.d));
+ $('cnt').textContent=a.length+' de '+P.length+' proyectos · github.com/DataFlowia';
+ $('grid').innerHTML=a.map(p=>{const nw=new Date(p.d)>lim;
+ return `<div class="c"><h3>${p.t}</h3>${p.note?`<div class="d">${p.note}</div>`:''}
+ <div class="t"><span>${p.g}</span><span>${p.k}</span>${p.h?'<span>URL configurada</span>':''}<span class="${p.st||nw?'new':'old'}">${p.st||(nw?'Activo':'Sin cambios')} · ${p.d}</span></div>
+ <div class="l">${p.links?p.links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(''):`<a href="${p.h||p.pg}" target="_blank" rel="noopener">Abrir sitio</a><a href="${p.repo}" target="_blank" rel="noopener">Repositorio</a>`}${p.h&&p.h!==p.pg?`<a href="${p.pg}" target="_blank" rel="noopener">Pages</a>`:''}</div></div>`}).join('')}
+['q','g','k','o'].forEach(i=>$(i).addEventListener('input',draw));draw();
+</script></body></html>
