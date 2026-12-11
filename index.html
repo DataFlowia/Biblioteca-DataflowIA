@@ -8,6 +8,7 @@
 header{display:flex;align-items:center;gap:14px;padding:20px 16px 8px;max-width:1200px;margin:auto}
 .logo{flex:none;height:64px;width:auto;background:#fff;border-radius:12px;padding:5px}
 .hd{min-width:0}
+.bar button{padding:9px 12px;border:1px solid var(--ac);border-radius:8px;background:transparent;color:var(--ac);font:inherit;cursor:pointer}.bar button:disabled{opacity:.5;cursor:wait}#msg{flex:1 1 100%;font-size:12px;color:var(--mu)}
 footer{border-top:1px solid var(--bd);margin-top:16px;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mu);font-size:13px;display:flex;flex-direction:column;gap:6px}
 footer a{color:var(--ac);text-decoration:none}footer a:hover{text-decoration:underline}
 footer .ct{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap}
@@ -29,6 +30,7 @@ h1{margin:0;font-size:22px}.sub{color:var(--mu);font-size:13px}
 <input id="q" type="search" placeholder="Buscar proyecto…">
 <select id="g"></select><select id="k"></select>
 <select id="o"><option value="d">Más recientes</option><option value="a">A–Z</option></select>
+<button id="rf" type="button">↻ Actualizar desde GitHub</button><span id="msg"></span>
 </div>
 <div class="grid" id="grid"></div>
 <p class="n">Las URLs de GitHub Pages son las probables (<code>dataflowia.github.io/nombre/</code>); GitHub marca Pages activo en todos los repos, pero conviene abrir cada una para confirmar. Grupo y tipo están inferidos por el nombre.</p>
@@ -198,8 +200,8 @@ Website-Condominio|2026-02-03|H||Plataforma B2B administración de propiedades
 Website-Condominios|2026-02-03|H||Plataforma B2B administración de propiedades
 WebSite-Est-ticas-Din-micas|2025-11-05|H
 XML-Markdown|2026-07-15|H`;
-const GR=[[/^Cooprinsem/,'Cooprinsem'],[/^CSM|Ex-Alum|Centro-Ex/,'CSM · Ex Alumnos San Mateo'],[/^CECOSAM/,'CECOSAM'],[/^Alquimia/,'Alquimia Alo'],[/^Congreso/,'Congreso IA Osorno'],[/Huinganes|Ulloa/,'Huinganes · E. Ulloa'],[/^Maxi/,'Maxi'],[/Safe|Seguro|Riesgo|Evacuaci|Ciberseg|IPI-/,'Seguridad y riesgo'],[/^Web|Website|WebSite|Puigmal|Rodrigo|Patrick/,'Webs y perfiles'],[/ortuit|Corfo|Inversi|Mercado/,'Fortuit · Finanzas'],[/^AFO|^AIEP|Colegio|Asincr|Curso|Contrato-Taller|^Proy|^Taller|Relator|^Mod-|Sence/,'Educación y cursos'],[/Pastillero|Medicamentos|Dieta|Nutri|^TCA|F-rmacos|Insumos|Salud|Medicina/,'Salud'],[/^Google|Plataformas|Prompt|Ponencia|Notebook|XML|Que-es|Regulaci|Modelacion|Tarifario|Respuestas|SyncData|Streaming|TheWall|Glosario|Gems|Guia|herramientas|Filosof|^IA-|IPI|La-IA|osting|Estilo|Estructura|Algoritmo|Consulta|Encuesta|blockchain|Inflaci|Codigos|Impresoras|KPIs|Elecciones|Republica|Concilios/,'Aprendizaje y herramientas']];
-const KD=[[/Presentaci|Video|fiche|Guion|Ponencia/,'Presentación'],[/Invitaci|Campa|Colegio|Maxi/,'Invitación / campaña'],[/KPI|Monitor|Riesgo|Diagnostico|Tarifario|Plan-|Sence|estad|Censo|Presupuesto|Ppto|Flujo|Factib|Inversi|Informe|Ind-|Mercado|Inflaci/,'Análisis / dashboard'],[/Prompt|Plataformas|Que-es|Relator|Taller|^Proy|Regulaci|Normativa|Modelacion|^Mod-|Glosario|Guia|Conceptos|Tutorial|CSS|Filosof|Gems|Google|herramientas|Curso|Asincr|^IA-|IPI|La-IA|Republica|Concilios|osting|Codigos/,'Educativo / guía']];
+const GR=[[/^dataflow|^Saesa/i,'DataFlow IA (propio)'],[/^Cooprinsem/,'Cooprinsem'],[/^CSM|Ex-Alum|Centro-Ex/,'CSM · Ex Alumnos San Mateo'],[/^CECOSAM/,'CECOSAM'],[/^Alquimia/,'Alquimia Alo'],[/^Congreso/,'Congreso IA Osorno'],[/Huinganes|Ulloa/,'Huinganes · E. Ulloa'],[/^Maxi|^Cuadrangular/,'Maxi · Básquetbol'],[/Safe|Seguro|Riesgo|Evacuaci|Ciberseg|IPI-/,'Seguridad y riesgo'],[/^Web|Website|WebSite|Puigmal|Rodrigo|Patrick/,'Webs y perfiles'],[/ortuit|Corfo|Inversi|Mercado/,'Fortuit · Finanzas'],[/^AFO|^AIEP|Colegio|Asincr|Curso|Contrato-Taller|^Proy|^Taller|Relator|^Mod-|Sence/,'Educación y cursos'],[/Pastillero|Medicamentos|Dieta|Nutri|^TCA|F-rmacos|Insumos|Salud|Medicina/,'Salud'],[/^Google|Plataformas|Prompt|Ponencia|Notebook|XML|Que-es|Regulaci|Modelacion|Tarifario|Respuestas|SyncData|Streaming|TheWall|Glosario|Gems|Guia|herramientas|Filosof|^IA-|IPI|La-IA|osting|Estilo|Estructura|Algoritmo|Consulta|Encuesta|blockchain|Inflaci|Codigos|Impresoras|KPIs|Elecciones|Republica|Concilios/,'Aprendizaje y herramientas']];
+const KD=[[/^Proyecto_Elect|^Especif_Tec|^logistica_Huinganes|^Prop-EUlloa|^Carta-Gantt-Huinganes/,'Análisis técnico'],[/Presentaci|Video|fiche|Guion|Ponencia/,'Presentación'],[/Invitaci|Campa|Colegio|Maxi/,'Invitación / campaña'],[/KPI|Monitor|Riesgo|Diagnostico|Tarifario|Plan-|Sence|estad|Censo|Presupuesto|Ppto|Flujo|Factib|Inversi|Informe|Ind-|Mercado|Inflaci/,'Análisis / dashboard'],[/Prompt|Plataformas|Que-es|Relator|Taller|^Proy|Regulaci|Normativa|Modelacion|^Mod-|Glosario|Guia|Conceptos|Tutorial|CSS|Filosof|Gems|Google|herramientas|Curso|Asincr|^IA-|IPI|La-IA|Republica|Concilios|osting|Codigos/,'Educativo / guía']];
 const pick=(L,n,d)=>{for(const[r,v]of L)if(r.test(n))return v;return d};
 const P=RAW.split('\n').map(l=>{const[n,d,lg,h,note]=l.split('|');
  const app=lg==='T'||n==='club-matchpoint.';
@@ -219,8 +221,25 @@ function draw(){const q=$('q').value.toLowerCase(),g=$('g').value,k=$('k').value
  $('cnt').textContent=a.length+' de '+P.length+' proyectos · github.com/DataFlowia';
  $('grid').innerHTML=a.map(p=>{const nw=new Date(p.d)>lim;
  return `<div class="c"><h3>${p.t}</h3>${p.note?`<div class="d">${p.note}</div>`:''}
- <div class="t"><span>${p.g}</span><span>${p.k}</span>${p.h?'<span>URL configurada</span>':''}<span class="${p.st||nw?'new':'old'}">${p.st||(nw?'Activo':'Sin cambios')} · ${p.d}</span></div>
+ <div class="t"><span>${p.g}</span>${p.nuevo?'<span class="new">Nuevo</span>':''}<span>${p.k}</span>${p.h?'<span>URL configurada</span>':''}<span class="${p.st||nw?'new':'old'}">${p.st||(nw?'Activo':'Sin cambios')} · ${p.d}</span></div>
  <div class="l">${p.links?p.links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(''):`<a href="${p.h||p.pg}" target="_blank" rel="noopener">Abrir sitio</a><a href="${p.repo}" target="_blank" rel="noopener">Repositorio</a>`}${p.h&&p.h!==p.pg?`<a href="${p.pg}" target="_blank" rel="noopener">Pages</a>`:''}</div></div>`}).join('')}
+
+const USER='DataFlowia',SELF='Biblioteca-DataflowIA';
+function mk(r){const n=r.name;return{n,d:(r.pushed_at||'').slice(0,10),h:r.homepage||'',note:r.description||'',g:pick(GR,n,'Otros'),k:r.language==='TypeScript'?'App':pick(KD,n,'Web / landing'),t:n.replace(/[-_]+/g,' ').trim(),repo:r.html_url,pg:'https://dataflowia.github.io/'+n+'/'}}
+function fillOpts(){const g=$('g').value,k=$('k').value;opt($('g'),P.map(p=>p.g),'Todos los grupos');opt($('k'),P.map(p=>p.k),'Todos los tipos');$('g').value=g;$('k').value=k}
+async function refresh(){const b=$('rf'),m=$('msg');b.disabled=true;m.textContent='Consultando GitHub…';
+ try{let all=[];for(let pg=1;pg<=5;pg++){const r=await fetch('https://api.github.com/users/'+USER+'/repos?per_page=100&page='+pg);
+  if(!r.ok)throw new Error(r.status===403?'GitHub limitó las consultas; reintenta en unos minutos.':'GitHub respondió '+r.status);
+  const a=await r.json();all=all.concat(a);if(a.length<100)break}
+  const map=new Map(P.filter(p=>p.n).map(p=>[p.n,p]));let nuevos=0,cambios=0;
+  all.forEach(r=>{if(r.name===SELF)return;const p=map.get(r.name);
+   if(p){const d=(r.pushed_at||'').slice(0,10);if(d&&d!==p.d){p.d=d;cambios++}if(r.homepage&&!p.h)p.h=r.homepage}
+   else{const x=mk(r);x.nuevo=true;P.push(x);nuevos++}});
+  m.textContent='Listo: '+nuevos+' repos nuevos, '+cambios+' con cambios · '+new Date().toLocaleString('es-CL');
+  fillOpts();draw()}
+ catch(e){m.textContent=e instanceof TypeError?'No se pudo conectar con GitHub (esta función opera desde dataflowia.github.io).':e.message}
+ b.disabled=false}
+$('rf').addEventListener('click',refresh);
 ['q','g','k','o'].forEach(i=>$(i).addEventListener('input',draw));draw();
 </script><footer><div class="ct"><a href="https://www.dataflowia.com" target="_blank" rel="noopener">www.dataflowia.com</a><a href="mailto:contacto@dataflowia.com">contacto@dataflowia.com</a></div><div>© 2026 Todos los derechos reservados</div></footer>
 </body></html>
